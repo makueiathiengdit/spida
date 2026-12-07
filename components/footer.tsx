@@ -61,7 +61,9 @@ export function Footer() {
               */}
               <div className="flex items-center gap-2 text-background/70">
                 <MapPin className="h-4 w-4 text-background" />
-                <span>Juba, South Sudan</span>
+                <span>
+                  Spida House, Murex Building <br /> Juba, South Sudan
+                </span>
               </div>
             </div>
           </div>

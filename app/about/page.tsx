@@ -64,7 +64,7 @@ const values = [
 ];
 
 const stats = [
-  { value: "15+", label: "Years of Experience" },
+  { value: "15+", label: "Combined Years of Experience" },
   { value: "100+", label: "Projects Delivered" },
   { value: "50+", label: "Happy Clients" },
   { value: "25+", label: "Team Members" },
@@ -108,7 +108,7 @@ export default function AboutPage() {
       <HeroSection
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         subtitle="About Us"
-        title="Building Digital Excellence Since 2021"
+        title="Building Digital Excellence Since 2020"
         description="Spida is a leading software development company dedicated to helping businesses transform through technology. We combine technical expertise with industry knowledge to deliver solutions that drive real results."
         primaryAction={{ label: "Work With Us", href: "/contact" }}
         // secondaryAction={{ label: "View Portfolio", href: "/portfolio" }}
