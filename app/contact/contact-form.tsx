@@ -33,7 +33,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Office",
-    value: "Spida House, First floor, Murex Building",
+    value: "Spida House, First floor, Murex Mall",
     description: "Juba, South Sudan",
   },
   {
