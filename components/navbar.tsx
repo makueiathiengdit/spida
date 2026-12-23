@@ -32,6 +32,7 @@ import { printingServices } from "@/lib/printing-services";
 type CompactItem = {
   name: string;
   href: string;
+  description: string;
   icon: LucideIcon;
   image: string;
 };
@@ -114,6 +115,7 @@ const printing: MenuGroup = {
   items: printingServices.map((item) => ({
     name: item.name,
     href: `/services/printing#${item.id}`,
+    description: item.tagline,
     icon: item.icon,
     image: item.image,
   })),
@@ -283,16 +285,21 @@ function MegaMenu({
                         onClick={onClose}
                         className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary hover:text-primary"
                       >
-                        <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md bg-secondary">
+                        <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md bg-secondary">
                           <Image
                             src={item.image}
                             alt=""
                             fill
-                            sizes="36px"
+                            sizes="44px"
                             className="object-cover"
                           />
                         </span>
-                        {item.name}
+                        <span className="min-w-0">
+                          <span className="block font-medium">{item.name}</span>
+                          <span className="block text-xs leading-snug text-muted-foreground">
+                            {item.description}
+                          </span>
+                        </span>
                       </Link>
                     ))}
                   </div>
