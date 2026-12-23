@@ -27,6 +27,20 @@ import {
 import { Button } from "@/components/ui/button";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
+import { printingServices } from "@/lib/printing-services";
+
+type CompactItem = {
+  name: string;
+  href: string;
+  icon: LucideIcon;
+  image: string;
+};
+
+type MenuGroup = {
+  title: string;
+  href: string;
+  items: CompactItem[];
+};
 
 type MenuItem = {
   name: string;
@@ -94,6 +108,17 @@ const services: MenuItem[] = [
   // },
 ];
 
+const printing: MenuGroup = {
+  title: "Printing",
+  href: "/services/printing",
+  items: printingServices.map((item) => ({
+    name: item.name,
+    href: `/services/printing#${item.id}`,
+    icon: item.icon,
+    image: item.image,
+  })),
+};
+
 const industries: MenuItem[] = [
   {
     name: "NGO",
@@ -157,12 +182,16 @@ const industries: MenuItem[] = [
 function MegaMenu({
   label,
   items,
+  itemsTitle,
+  extraGroup,
   isOpen,
   onOpen,
   onClose,
 }: {
   label: string;
   items: MenuItem[];
+  itemsTitle?: string;
+  extraGroup?: MenuGroup;
   isOpen: boolean;
   onOpen: () => void;
   onClose: () => void;
@@ -197,6 +226,11 @@ function MegaMenu({
                   View all
                 </Link>
               </div>
+              {itemsTitle && (
+                <p className="px-7 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  {itemsTitle}
+                </p>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 p-4">
                 {items.map((item) => {
                   return (
@@ -227,6 +261,43 @@ function MegaMenu({
                   );
                 })}
               </div>
+              {extraGroup && (
+                <div className="border-t border-border px-4 pb-4 pt-4">
+                  <div className="flex items-center justify-between px-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      {extraGroup.title}
+                    </p>
+                    <Link
+                      href={extraGroup.href}
+                      className="text-xs font-medium text-primary hover:underline"
+                      onClick={onClose}
+                    >
+                      View all
+                    </Link>
+                  </div>
+                  <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1">
+                    {extraGroup.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={onClose}
+                        className="group flex items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                      >
+                        <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md bg-secondary">
+                          <Image
+                            src={item.image}
+                            alt=""
+                            fill
+                            sizes="36px"
+                            className="object-cover"
+                          />
+                        </span>
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -296,6 +367,8 @@ export function Navbar() {
             <MegaMenu
               label="Services"
               items={services}
+              itemsTitle="Software"
+              extraGroup={printing}
               isOpen={openMenu === "services"}
               onOpen={() => open("services")}
               onClose={scheduleClose}
@@ -360,7 +433,7 @@ export function Navbar() {
           <div className="container mx-auto px-4 py-4 space-y-4">
             <div className="space-y-1">
               <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-                Services
+                Software Services
               </p>
               {services.map((service) => {
                 const Icon = service.icon;
@@ -381,6 +454,37 @@ export function Navbar() {
                   </Link>
                 );
               })}
+            </div>
+
+            <div className="space-y-1 border-t border-border pt-4">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+                  Printing Services
+                </p>
+                <Link
+                  href={printing.href}
+                  className="text-sm font-medium text-primary hover:underline"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  View all
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-x-3">
+                {printing.items.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="flex items-center gap-2 py-2 text-sm text-foreground hover:text-primary transition-colors"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      <Icon className="h-4 w-4 shrink-0 text-primary" />
+                      {item.name}
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="space-y-1 border-t border-border pt-4">

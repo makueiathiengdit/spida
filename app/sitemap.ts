@@ -14,6 +14,7 @@ const routes = [
   { path: '/services/data-analytics', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/services/web-hosting', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/services/network-infrastructure', priority: 0.8, changeFrequency: 'monthly' as const },
+  { path: '/services/printing', priority: 0.8, changeFrequency: 'monthly' as const },
   { path: '/industries', priority: 0.9, changeFrequency: 'monthly' as const },
   { path: '/industries/ngo', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/industries/finance', priority: 0.7, changeFrequency: 'monthly' as const },

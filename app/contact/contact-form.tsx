@@ -50,6 +50,8 @@ const services = [
   "API & Integrations",
   "Data Analytics",
   "Web Hosting",
+  "Network Infrastructure",
+  "Printing Services",
   "Other",
 ];
 

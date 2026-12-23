@@ -5,21 +5,22 @@ import { HeroSection } from "@/components/hero-section";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Software & IT Services",
+  title: "Software & Printing Services",
   description:
-    "Web design, custom software, API integrations, data analytics, web hosting, and network infrastructure — Spida delivers full-stack IT services across South Sudan.",
+    "Web design, custom software, API integrations, data analytics, web hosting, network infrastructure, and printing — Spida delivers software and printing services across South Sudan.",
   keywords: [
     "IT services South Sudan",
     "software services Juba",
     "web design and development South Sudan",
     "network infrastructure South Sudan",
     "web hosting South Sudan",
+    "printing services Juba",
   ],
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Software & IT Services in South Sudan | Spida",
+    title: "Software & Printing Services in South Sudan | Spida",
     description:
       "From web platforms to custom software, integrations, analytics, hosting, and networking — the full stack of digital services businesses in South Sudan need to grow.",
     url: "/services",
@@ -35,6 +36,7 @@ import {
   Server,
   Network,
 } from "lucide-react";
+import { printingServices } from "@/lib/printing-services";
 
 const services = [
   {
@@ -94,16 +96,24 @@ export default function ServicesPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
         subtitle="What We Do"
         title="Our Services"
-        description="From web platforms to custom software, integrations, analytics, and hosting — Spida delivers the full stack of digital services businesses need to grow."
+        description="From web platforms, custom software, and hosting to business cards, banners, and branded merchandise — Spida delivers the software and printing services businesses need to grow."
         primaryAction={{ label: "Start a Project", href: "/contact" }}
         // secondaryAction={{ label: "View Our Work", href: "/portfolio" }}
         imageSrc="/images/hero/api-integrations.png"
         imageAlt="Developer working on API integrations"
       />
 
-      {/* Services Grid */}
-      <section className="py-16 lg:py-24 bg-background">
+      {/* Software Services */}
+      <section id="software" className="py-16 lg:py-24 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
+          <div className="mb-12">
+            <p className="text-primary font-medium text-sm uppercase tracking-wider mb-2">
+              Software
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+              Software Services
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {services.map((service) => {
               const Icon = service.icon;
@@ -136,6 +146,57 @@ export default function ServicesPage() {
                       Learn more
                       <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Printing Services */}
+      <section id="printing" className="py-16 lg:py-24 bg-secondary">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-primary font-medium text-sm uppercase tracking-wider mb-2">
+                Printing
+              </p>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                Printing Services
+              </h2>
+            </div>
+            <Link
+              href="/services/printing"
+              className="group inline-flex items-center font-medium text-primary"
+            >
+              View printing services
+              <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {printingServices.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.id}
+                  href={`/services/printing#${item.id}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:shadow-lg"
+                >
+                  <div className="relative aspect-square w-full overflow-hidden bg-secondary">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2 p-4">
+                    <Icon className="h-4 w-4 shrink-0 text-primary" />
+                    <h3 className="font-semibold text-foreground transition-colors group-hover:text-primary">
+                      {item.name}
+                    </h3>
                   </div>
                 </Link>
               );

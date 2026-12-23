@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { printingServices } from "@/lib/printing-services";
 
 const services = [
   {
@@ -35,9 +36,9 @@ export function Footer() {
   return (
     <footer className="bg-foreground text-background">
       <div className="container mx-auto px-4 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-8 lg:gap-12">
           {/* Company Info */}
-          <div className="space-y-4">
+          <div className="col-span-2 md:col-span-3 lg:col-span-2 space-y-4">
             <Image
               src="/images/logo/spida-logo-white.png"
               alt="Spida"
@@ -68,9 +69,9 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Services */}
+          {/* Software Services */}
           <div>
-            <h3 className="font-semibold mb-4">Services</h3>
+            <h3 className="font-semibold mb-4">Software</h3>
             <ul className="space-y-2">
               {services.map((service) => (
                 <li key={service.href}>
@@ -79,6 +80,23 @@ export function Footer() {
                     className="text-sm text-background/70 hover:text-background transition-colors"
                   >
                     {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Printing Services */}
+          <div>
+            <h3 className="font-semibold mb-4">Printing</h3>
+            <ul className="space-y-2">
+              {printingServices.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={`/services/printing#${item.id}`}
+                    className="text-sm text-background/70 hover:text-background transition-colors"
+                  >
+                    {item.name}
                   </Link>
                 </li>
               ))}
